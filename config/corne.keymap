@@ -11,13 +11,14 @@
 
 / {
     behaviors {
-        // Balanced homerow mods
+        // Tuned homerow mods: snappier chords + fewer accidental triggers while typing
         hm: homerow_mods {
             compatible = "zmk,behavior-hold-tap";
             label = "HOMEROW_MODS";
             #binding-cells = <2>;
-            tapping-term-ms = <300>;
+            tapping-term-ms = <200>;
             quick-tap-ms = <175>;
+            require-prior-idle-ms = <125>;
             flavor = "balanced";
             bindings = <&kp>, <&kp>;
         };
@@ -58,16 +59,16 @@
 
         navigation {
             // -----------------------------------------------------------------------------------------
-            // | TAB  |CMD+TAB| ALT+F4| WIN+E | CTRL+R | CTRL+T |   |HOME |CTL+←|PGDN |PGUP |CTL+→| DEL  |
-            // | CAPS |       |       |       |        |        |   |     |  ←  |  ↓  |  ↑  |  →  |      |
-            // | SHFT | WIN+1 | WIN+2 | WIN+3 | WIN+4  |        |   | END |DskL |     |     |DskR | TO 3 |
-            //                        |       |        |        |   |     |     |     |
+            // | TAB  |A-TAB|W-TAB|S-F2 | C-F2|      |   |HOME |CTL+←|PGDN |PGUP |CTL+→| DEL  |
+            // | CAPS |CS-f |CS-e |CS-g |LA-F4|      |   |C-TAB|  ←  |  ↓  |  ↑  |  →  |      |
+            // | SHFT | F2  | F5  | F9  | F12 |LS-F12|   | END |     |     |     |     | TO 3 |
+            //                    |     |     |      |   |     |     |     |
 
             bindings = <
-&kp TAB    &kp LG(TAB)       &kp LA(F4)        &kp LG(E)         &kp LC(R)         &kp LC(T)    &kp HOME  &kp LC(LEFT)      &kp PAGE_DOWN   &kp PAGE_UP   &kp LC(RIGHT)      &kp DELETE
-&kp CAPS   &trans            &trans            &trans            &trans            &trans       &trans    &kp LEFT_ARROW    &kp DOWN_ARROW  &kp UP_ARROW  &kp RIGHT          &trans
-&kp LSHFT  &kp LG(NUMBER_1)  &kp LG(NUMBER_2)  &kp LG(NUMBER_3)  &kp LG(NUMBER_4)  &trans       &kp END   &kp LC(LG(LEFT))  &trans          &trans        &kp LC(LG(RIGHT))  &to 3
-                                               &trans            &trans            &trans       &trans    &trans            &trans
+&kp TAB    &kp LA(TAB)    &kp LG(TAB)    &kp LS(F2)     &kp LC(F2)   &trans         &kp HOME     &kp LC(LEFT)    &kp PAGE_DOWN   &kp PAGE_UP   &kp LC(RIGHT)  &kp DELETE
+&kp CAPS   &kp LC(LS(F))  &kp LC(LS(E))  &kp LC(LS(G))  &kp LA(F4)   &trans         &kp LC(TAB)  &kp LEFT_ARROW  &kp DOWN_ARROW  &kp UP_ARROW  &kp RIGHT      &trans
+&kp LSHFT  &kp F2         &kp F5         &kp F9         &kp F12      &kp LS(F12)    &kp END      &trans          &trans          &trans        &trans         &to 3
+                                         &trans         &trans       &trans         &trans       &trans          &trans
             >;
         };
 
