@@ -1,8 +1,8 @@
 /*
-* Copyright (c) 2020 The ZMK Contributors
-*
-* SPDX-License-Identifier: MIT
-*/
+ * Copyright (c) 2020 The ZMK Contributors
+ *
+ * SPDX-License-Identifier: MIT
+ */
 
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/bt.h>
@@ -12,7 +12,6 @@
 / {
     behaviors {
         // Balanced homerow mods
-
         hm: homerow_mods {
             compatible = "zmk,behavior-hold-tap";
             label = "HOMEROW_MODS";
@@ -22,106 +21,6 @@
             flavor = "balanced";
             bindings = <&kp>, <&kp>;
         };
-
-        // Balanced layer-tap for Blender fn layer (instant hold when rolling into numpad/views)
-
-        blt: blender_layer_tap {
-            compatible = "zmk,behavior-hold-tap";
-            #binding-cells = <2>;
-            tapping-term-ms = <200>;
-            quick-tap-ms = <150>;
-            flavor = "balanced";
-            bindings = <&mo>, <&kp>;
-        };
-
-        // Tap-preferred hold-tap for Blender views (tap = primary/numpad, hold = opposite/secondary)
-
-        bv: blender_view {
-            compatible = "zmk,behavior-hold-tap";
-            #binding-cells = <2>;
-            tapping-term-ms = <200>;
-            quick-tap-ms = <150>;
-            flavor = "tap-preferred";
-            bindings = <&kp>, <&kp>;
-        };
-
-        // Layer cycling tap dance: 0→1→2→3→4→0
-        /* layer_td: layer_tap_dance { */
-        /*     compatible = "zmk,behavior-tap-dance"; */
-        /*     label = "LAYER_TAP_DANCE"; */
-        /*     #binding-cells = <0>; */
-        /*     tapping-term-ms = <300>; */
-        /*     bindings = <&to 1>, <&to 2>, <&to 3>, <&to 4>, <&to 0>; */
-        /* }; */
-    };
-
-    combos {
-        compatible = "zmk,combos";
-
-        // Toggle Blender mode one-handed from Default or Blender Base (ESC + Q)
-
-        combo_blender_toggle {
-            timeout-ms = <40>;
-            key-positions = <0 1>;
-            layers = <0>;
-            bindings = <&tog 0>;
-        };
-
-        // Blender-only left-hand combos (active only on Layer 4: blender_base)
-
-        combo_bl_vtx {
-            timeout-ms = <40>;
-            key-positions = <2 3>;  // W + E -> Vertex Select
-            bindings = <&kp N1>;
-        };
-
-        combo_bl_edge {
-            timeout-ms = <40>;
-            key-positions = <3 4>;  // E + R -> Edge Select
-            bindings = <&kp N2>;
-        };
-
-        combo_bl_face {
-            timeout-ms = <40>;
-            key-positions = <4 5>;  // R + T -> Face Select
-            bindings = <&kp N3>;
-        };
-
-        combo_bl_enter {
-            timeout-ms = <40>;
-            key-positions = <15 16>;  // D + F -> Confirm
-            bindings = <&kp ENTER>;
-        };
-
-        combo_bl_merge {
-            timeout-ms = <40>;
-            key-positions = <16 17>;  // F + G -> Merge / Move to Collection
-            bindings = <&kp M>;
-        };
-
-        combo_bl_undo {
-            timeout-ms = <40>;
-            key-positions = <25 26>;  // Z + X -> Undo
-            bindings = <&kp LC(Z)>;
-        };
-
-        combo_bl_redo {
-            timeout-ms = <40>;
-            key-positions = <26 27>;  // X + C -> Redo
-            bindings = <&kp LC(LS(Z))>;
-        };
-
-        combo_bl_y {
-            timeout-ms = <40>;
-            key-positions = <27 28>;  // C + V -> Y-Axis
-            bindings = <&kp Y>;
-        };
-
-        combo_bl_hide {
-            timeout-ms = <40>;
-            key-positions = <28 29>;  // V + B -> Hide
-            bindings = <&kp H>;
-        };
     };
 
     keymap {
@@ -129,25 +28,25 @@
 
         default_layer {
             // -----------------------------------------------------------------------------------------
-            // |  ESC |  Q  |  W  |  E  |  R  |  T  |   |  Y  |  U   |  I  |  O  |  P  | BSPC |
-            // | TAB  | A/LCTRL | S/LALT | D/LSHFT | F/LGUI | G |   | H | J/RGUI | K/RSHFT | L/RALT | ;/RCTRL | ' |
-            // | CTRL |  Z  |  X  |  C  |  V  |  B  |   |  N  |  M   |  ,  |  .  |  /  | ` |
-            //                    | DEL | LYR | SPC |   | RET | ALT  | CTL |
+            // | ESC  |  Q  |  W  |  E  |  R  |  T  |   |  Y  |  U  |  I  |  O  |  P  | BSPC |
+            // | TAB  | A/GUI | S/ALT | D/SFT | F/CTL | G |   | H | J/CTL | K/SFT | L/ALT | ;/GUI | ' |
+            // |  `   |  Z  |  X  |  C  |  V  |  B  |   |  N  |  M  |  ,  |  .  |  /  |  \   |
+            //                    | MO1 | C-p |CS-p |   | RET | SPC | MO2 |
 
             bindings = <
-&kp ESCAPE  &kp Q           &kp W           &kp E        &kp R               &kp T        &kp Y      &kp U               &kp I        &kp O       &kp P              &kp BACKSPACE
-&kp TAB     &hm LEFT_GUI A  &hm LEFT_ALT S  &hm LSHFT D  &hm LEFT_CONTROL F  &kp G        &kp H      &hm LEFT_CONTROL J  &hm RSHFT K  &hm RALT L  &hm LEFT_GUI SEMI  &kp SINGLE_QUOTE
-&kp GRAVE   &kp Z           &kp X           &kp C        &kp V               &kp B        &kp N      &kp M               &kp COMMA    &kp DOT     &kp FSLH           &kp BACKSLASH
-                                            &mo 1        &kp LC(X)           &kp LA(X)    &kp ENTER  &kp SPACE           &mo 2
+&kp ESCAPE  &kp Q           &kp W           &kp E        &kp R               &kp T            &kp Y      &kp U               &kp I        &kp O       &kp P              &kp BACKSPACE
+&kp TAB     &hm LEFT_GUI A  &hm LEFT_ALT S  &hm LSHFT D  &hm LEFT_CONTROL F  &kp G            &kp H      &hm LEFT_CONTROL J  &hm RSHFT K  &hm RALT L  &hm LEFT_GUI SEMI  &kp SINGLE_QUOTE
+&kp GRAVE   &kp Z           &kp X           &kp C        &kp V               &kp B            &kp N      &kp M               &kp COMMA    &kp DOT     &kp FSLH           &kp BACKSLASH
+                                            &mo 1        &kp LC(P)           &kp LC(LS(P))    &kp ENTER  &kp SPACE           &mo 2
             >;
         };
 
         numbers {
             // -----------------------------------------------------------------------------------------
-            // |  `   |  !  |  @  |  #  |  $  |  %  |   |  ^  |  &  |  *  |  (  |  )  |  -   |
-            // |  -   |  1  |  2  |  3  |  4  |  5  |   |  6  |  7  |  8  |  9  |  0  |  =   |
-            // | SHFT |  [  |  ]  |  {  |  }  |  \  |   |  -  |  _  |  +  |  |  |  /  |  ?   |
-            //                    |  -  | LYR |  -  |   |  -  |  -  |  -  |
+            // | TO 3 |  !  |  @  |  #  |  $  |  [  |   |  -  |  7  |  8  |  9  | DEL | BSPC |
+            // |TOG 0 |  %  |  ^  |  &  |  *  |  ]  |   |  =  |  4  |  5  |  6  |  |  |      |
+            // |      |  (  |  )  |  {  |  }  |  \  |   |  0  |  1  |  2  |  3  |  /  |  ?   |
+            //                    |SFT  |     |     |   |     |     |RCTL |
 
             bindings = <
 &to 3   &kp EXCLAMATION       &kp AT_SIGN            &kp POUND       &kp DOLLAR       &kp LEFT_BRACKET     &kp MINUS  &kp N7        &kp N8        &kp N9        &kp DELETE  &kp BACKSPACE
@@ -159,10 +58,10 @@
 
         navigation {
             // -----------------------------------------------------------------------------------------
-            // | TAB  |CMD+TAB| ALT+F4| WIN+E| WIN+R | WIN+T|   |PGUP | HOME|  UP  | END  | PRNT | DEL  |
-            // |CAPS  | WIN+1 | WIN+2 | WIN+3| WIN+4 | WIN+G|   |PGDN | LEFT| DOWN |RIGHT | WIN↑ | WIN↵ |
-            // |SHIFT | UNDO  | CUT   | COPY | PASTE | WIN+L|   |WIN← |CTRL←|CTRL→ |WIN→  | ALT← | ALT→ |
-            //                        |  -  | LYR   |  -   |   |  -  |  -  |  -   |
+            // | TAB  |CMD+TAB| ALT+F4| WIN+E | CTRL+R | CTRL+T |   |HOME |CTL+←|PGDN |PGUP |CTL+→| DEL  |
+            // | CAPS |       |       |       |        |        |   |     |  ←  |  ↓  |  ↑  |  →  |      |
+            // | SHFT | WIN+1 | WIN+2 | WIN+3 | WIN+4  |        |   | END |DskL |     |     |DskR | TO 3 |
+            //                        |       |        |        |   |     |     |     |
 
             bindings = <
 &kp TAB    &kp LG(TAB)       &kp LA(F4)        &kp LG(E)         &kp LC(R)         &kp LC(T)    &kp HOME  &kp LC(LEFT)      &kp PAGE_DOWN   &kp PAGE_UP   &kp LC(RIGHT)      &kp DELETE
@@ -174,10 +73,10 @@
 
         system {
             // -----------------------------------------------------------------------------------------
-            // |      | BT1 | BT2 | BT3 | BT4 | BT5 |   |MUTE |VOL- |VOL+ |UNLOCK|RESET |BOOTLD|
-            // |      |RGBBR+|RGBBR-|RGBHU+|RGBHU-|RGBSA+|PREV |NEXT |PLAY |RGBSA-|RGBEF+|RGBEF-|
-            // |      |     |     |     |     |BTCLR|   |SOFTOFF|   |     |     | EPTOG| EPOFF|
-            //                    |  -  | LYR |  -  |   |  -  |  -  |  -  |
+            // |      | BT1 | BT2 | BT3 | BT4 | BT5 |   |MUTE |VOL- |VOL+ |UNLK |RST  |BOOT |
+            // |      |     |     |     |     |     |   |PREV |NEXT |PLAY |     |     |     |
+            // |      |     |     |     |     |BTCLR|   |SOFF |     |     |     |EPTOG|EPOFF|
+            //                    |     |TO 0 |     |   |     |     |     |
 
             bindings = <
 &trans  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4    &kp C_MUTE  &kp C_VOL_DN  &kp C_VOL_UP  &studio_unlock  &sys_reset         &bootloader
